@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sổ Tay Mục Tiêu Của Bảo Trâm ✨</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Font chữ tiếng Việt siêu cute: Quicksand & Nunito -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Tải Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            pink: '#FFD6E0',
+                            pinkDark: '#FF99B4',
+                            cream: '#FFF9F0',
+                            mint: '#C7F2E3',
+                            mintDark: '#68D391',
+                            lavender: '#E2D4F0',
+                            lavenderDark: '#B794F4',
+                            peach: '#FFE3CC',
+                            peachDark: '#F6AD55',
+                            text: '#4A3F4B',
+                            subtext: '#7D6E7F'
+                        }
+                    },
+                    boxShadow: {
+                        'cute': '0 8px 20px -6px rgba(255, 153, 180, 0.35)',
+                        'card': '0 6px 16px -4px rgba(125, 110, 127, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FFF9F0;
+            background-image: radial-gradient(#FFD6E0 1.2px, transparent 1.2px);
+            background-size: 24px 24px;
+            color: #4A3F4B;
+        }
+        /* Thanh cuộn dễ thương */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF9F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFD6E0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF99B4;
+        }
+        .bounce-hover {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .bounce-hover:hover {
+            transform: translateY(-3px);
+        }
+        .progress-bar-fill {
+            transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        /* Ẩn thanh cuộn cho danh sách năm trên mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Hiệu ứng đung đưa nhẹ nhàng cho vườn cây */
+        @keyframes sway {
+            0%, 100% { transform: rotate(-4deg); }
+            50% { transform: rotate(4deg); }
+        }
+        .plant-sway {
+            display: inline-block;
+            transform-origin: bottom center;
+            animation: sway 3.2s ease-in-out infinite;
+        }
+        .plant-bloom {
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .plant-bloom:hover {
+            transform: scale(1.25) translateY(-4px);
+        }
+        .plant-item:hover .plant-sway {
+            animation-play-state: paused;
+            transform: scale(1.32) translateY(-6px);
+        }
+        .plant-tooltip {
+            opacity: 0;
+            transform: translate(-50%, 6px) scale(0.95);
+            transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+        }
+        .plant-item:hover .plant-tooltip,
+        .plant-item:focus .plant-tooltip {
+            opacity: 1;
+            transform: translate(-50%, -2px) scale(1);
+        }
+        /* Hiệu ứng kéo thả sắp xếp ưu tiên */
+        .dragging-card {
+            opacity: 0.45;
+            transform: scale(0.97);
+            border-style: dashed !important;
+        }
+        .drop-zone-active {
+            background-color: rgba(255, 214, 224, 0.35) !important;
+            border-color: #FF99B4 !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased pb-16">
+
+    <!-- Container Chính (Full Width thoáng rộng) -->
+    <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+
+        <!-- Header Gọn Nhẹ -->
+        <header class="bg-white/90 backdrop-blur-md rounded-3xl px-5 py-4 shadow-cute border-2 border-pastel-pink mb-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pastel-pink to-pastel-peach flex items-center justify-center text-2xl shrink-0">
+                    🌸
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-pastel-text leading-tight">
+                        Sổ Tay Mục Tiêu Năm
+                    </h1>
+                    <p class="text-xs text-pastel-subtext font-medium">
+                        Bảo Trâm • Xây móng & yêu bản thân ✨
+                    </p>
+                </div>
+            </div>
+
+            <!-- Chọn Năm & Thêm Năm Mới -->
+            <div class="flex items-center gap-2">
+                <div id="yearTabs" class="flex items-center gap-1.5 bg-pastel-cream p-1 rounded-2xl border border-pastel-pink">
+                    <!-- Tabs sẽ được render bằng JS -->
+                </div>
+                <button onclick="openAddYearModal()" title="Thêm năm mới" class="p-2 rounded-xl bg-pastel-lavender hover:bg-pastel-lavenderDark/40 text-pastel-text transition font-bold text-xs bounce-hover">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Câu Châm Ngôn Hàng Ngày -->
+        <section class="bg-gradient-to-r from-pastel-pink/40 via-white to-pastel-lavender/40 rounded-2xl px-4 py-2.5 border border-pastel-pink/60 mb-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-lg shrink-0">🌷</span>
+                <p id="dailyQuoteText" class="text-xs sm:text-sm font-semibold text-pastel-text italic truncate">
+                    "Mỗi bước nhỏ hôm nay đều đang xây nên phiên bản rực rỡ hơn của ngày mai."
+                </p>
+            </div>
+            <button onclick="shuffleQuote()" title="Đổi châm ngôn khác" class="p-1.5 rounded-xl bg-white/80 hover:bg-white text-pastel-pinkDark border border-pastel-pink/50 transition shrink-0">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            </button>
+        </section>
+
+        <!-- Dashboard Tổng Quan Các Năm -->
+        <section id="overviewDashboard" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3">
+            <!-- Render bằng JS -->
+        </section>
+
+        <!-- Vườn Cây Mục Tiêu (Mỗi mục tiêu là 1 cây, hoàn thành sẽ nở hoa!) -->
+        <section id="gardenSection" class="bg-gradient-to-b from-sky-100/70 via-pastel-cream to-emerald-100/70 rounded-3xl p-4 shadow-card border-2 border-pastel-mint mb-4 relative">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 relative z-10">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">🏡</span>
+                    <h2 class="text-sm font-bold text-emerald-900">
+                        Vườn Mục Tiêu <span id="gardenYearLabel" class="text-pastel-pinkDark">2026</span>
+                    </h2>
+                    <span id="gardenMoodBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/80 text-emerald-700 border border-pastel-mint">
+                        Đang nở rộ 🌸
+                    </span>
+                </div>
+                <div class="flex items-center gap-2.5 text-[11px] font-bold text-emerald-800/80">
+                    <span>🌰 Hạt giống</span>
+                    <span>🌱 Nảy mầm</span>
+                    <span>🌸 Nở hoa</span>
+                </div>
+            </div>
+            <!-- Khu vực trồng cây -->
+            <div id="gardenBed" class="min-h-[88px] rounded-2xl bg-gradient-to-t from-emerald-200/70 via-emerald-100/40 to-transparent px-3 pt-3 pb-2 border border-emerald-200/60 flex flex-wrap items-end justify-center gap-3 sm:gap-4">
+                <!-- Cây sẽ được render bằng JS -->
+            </div>
+        </section>
+
+        <!-- Bảng Tiến Độ Siêu Gọn (1 hàng) -->
+        <section class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-pastel-pink/60 mb-4 flex flex-col md:flex-row items-stretch md:items-center gap-4">
+            <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <h2 onclick="editReflection()" title="Bấm để sửa chủ đề & ghi chú năm" class="text-sm sm:text-base font-bold text-pastel-text truncate cursor-pointer hover:text-pastel-pinkDark transition flex items-center gap-1.5">
+                            <span class="text-pastel-pinkDark">#<span id="themeYearLabel">2026</span></span>
+                            <span id="yearThemeText">Xây móng – Làm chủ – Tự động hóa</span>
+                            <i data-lucide="edit-3" class="w-3.5 h-3.5 text-pastel-subtext/70 shrink-0"></i>
+                        </h2>
+                        <button id="pinYearBtn" onclick="togglePinYear()" title="Cố định năm này khi mở app" class="px-2 py-0.5 rounded-full text-[11px] font-bold border transition shrink-0 flex items-center gap-1">
+                            <i data-lucide="pin" class="w-3 h-3"></i>
+                            <span id="pinYearLabel">Ghim</span>
+                        </button>
+                </div>
+                    <span id="completionPercent" class="text-lg font-extrabold text-pastel-pinkDark shrink-0">0%</span>
+                </div>
+                <div class="w-full h-3 bg-pastel-cream rounded-full overflow-hidden border border-pastel-pink/50 p-0.5">
+                    <div id="progressBar" class="progress-bar-fill h-full bg-gradient-to-r from-pastel-pinkDark via-pastel-peachDark to-pastel-mintDark rounded-full" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <!-- Đếm nhanh 3 trạng thái -->
+            <div class="flex items-center gap-2 shrink-0 justify-between md:justify-end">
+                <div class="bg-pastel-mint/40 rounded-2xl px-3 py-2 text-center border border-pastel-mint min-w-[68px]">
+                    <div id="countDone" class="text-lg font-extrabold text-emerald-700 leading-none">0</div>
+                    <div class="text-[11px] font-bold text-emerald-800 mt-1">✅ Đạt</div>
+                </div>
+                <div class="bg-pastel-peach/40 rounded-2xl px-3 py-2 text-center border border-pastel-peach min-w-[68px]">
+                    <div id="countDoing" class="text-lg font-extrabold text-amber-700 leading-none">0</div>
+                    <div class="text-[11px] font-bold text-amber-800 mt-1">🌱 Làm</div>
+                </div>
+                <div class="bg-pastel-lavender/40 rounded-2xl px-3 py-2 text-center border border-pastel-lavender min-w-[68px]">
+                    <div id="countPending" class="text-lg font-extrabold text-purple-700 leading-none">0</div>
+                    <div class="text-[11px] font-bold text-purple-800 mt-1">💭 Chưa</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Thanh Công Cụ Gọn -->
+        <section class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <button onclick="setFilter('all')" data-filter="all" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-pastel-text text-white shadow-sm whitespace-nowrap transition">
+                    Tất cả
+                </button>
+                <button onclick="setFilter('done')" data-filter="done" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-pastel-subtext border border-pastel-pink/50 hover:bg-pastel-mint/40 whitespace-nowrap transition">
+                    ✅ Đạt
+                </button>
+                <button onclick="setFilter('doing')" data-filter="doing" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-pastel-subtext border border-pastel-pink/50 hover:bg-pastel-peach/40 whitespace-nowrap transition">
+                    🌱 Đang làm
+                </button>
+                <button onclick="setFilter('pending')" data-filter="pending" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-pastel-subtext border border-pastel-pink/50 hover:bg-pastel-lavender/40 whitespace-nowrap transition">
+                    💭 Chưa đạt
+                </button>
+            </div>
+
+            <button onclick="openGoalModal()" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-pastel-pinkDark to-pastel-peachDark text-white font-bold text-xs shadow-cute flex items-center gap-1.5 bounce-hover shrink-0">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                Thêm mới
+            </button>
+        </section>
+
+        <!-- Danh sách Mục Tiêu (2 cột tượng trưng cho 2 danh mục, hỗ trợ kéo thả sắp xếp ưu tiên) -->
+        <main id="goalsList" class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+            <!-- Các nhóm danh mục và thẻ mục tiêu sẽ được render ở đây -->
+        </main>
+
+        <!-- Trạng thái trống -->
+        <div id="emptyState" class="hidden bg-white/80 rounded-3xl p-10 text-center border-2 border-dashed border-pastel-pink mt-4">
+            <div class="text-5xl mb-3">🧁</div>
+            <h3 class="text-lg font-bold text-pastel-text">Chưa có mục tiêu nào ở mục này</h3>
+            <p class="text-sm text-pastel-subtext mt-1">Bấm nút "Thêm mục tiêu mới" để lên kế hoạch nha!</p>
+        </div>
+
+        <!-- Nút Quản lý dữ liệu ở Footer -->
+        <footer class="mt-10 flex flex-wrap items-center justify-between gap-3 text-xs text-pastel-subtext bg-white/60 rounded-2xl p-4 border border-pastel-pink/40">
+            <p>💖 Dữ liệu được tự động lưu trên trình duyệt của bạn.</p>
+            <div class="flex items-center gap-2">
+                <input type="file" id="importJsonInput" accept=".json" class="hidden" onchange="importData(event)">
+                <button onclick="document.getElementById('importJsonInput').click()" class="px-3 py-1.5 rounded-xl bg-white border border-pastel-pink hover:bg-pastel-mint/30 font-bold transition flex items-center gap-1 text-emerald-700">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i> Nhập JSON
+                </button>
+                <button onclick="exportData()" class="px-3 py-1.5 rounded-xl bg-white border border-pastel-pink hover:bg-pastel-cream font-bold transition flex items-center gap-1">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Sao lưu JSON
+                </button>
+                <button onclick="resetToDefault()" class="px-3 py-1.5 rounded-xl bg-white border border-pastel-pink hover:bg-pastel-pink/30 font-bold transition flex items-center gap-1 text-rose-500">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Khôi phục mẫu
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- MODAL: Thêm / Sửa Mục Tiêu -->
+    <div id="goalModal" class="fixed inset-0 bg-pastel-text/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl border-2 border-pastel-pink animate-[fadeIn_0.2s_ease-out]">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="modalTitle" class="text-xl font-bold text-pastel-text flex items-center gap-2">
+                    <span>✨</span> Thêm mục tiêu mới
+                </h3>
+                <button onclick="closeGoalModal()" class="p-1.5 rounded-xl hover:bg-pastel-cream text-pastel-subtext">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="goalForm" onsubmit="saveGoal(event)" class="space-y-4">
+                <input type="hidden" id="goalId">
+                <div>
+                    <label class="block text-sm font-bold text-pastel-text mb-1">Tên mục tiêu *</label>
+                    <input type="text" id="goalTitle" required placeholder="VD: Đạt mốc 100% dự án quốc tế..." class="w-full px-4 py-2.5 rounded-2xl bg-pastel-cream border border-pastel-pink focus:outline-none focus:ring-2 focus:ring-pastel-pinkDark text-sm">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-bold text-pastel-text mb-1">Nhóm</label>
+                        <select id="goalCategory" onchange="handleCategoryChange(this)" class="w-full px-3 py-2.5 rounded-2xl bg-pastel-cream border border-pastel-pink focus:outline-none focus:ring-2 focus:ring-pastel-pinkDark text-sm font-medium">
+                            <!-- Danh mục sẽ được render bằng JS -->
+                        </select>
+                        <input type="text" id="customCategoryInput" placeholder="VD: 🌿 Chữa lành" class="hidden mt-2 w-full px-3 py-2 rounded-2xl bg-white border border-pastel-lavender focus:outline-none focus:ring-2 focus:ring-pastel-lavenderDark text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-pastel-text mb-1">Trạng thái</label>
+                        <select id="goalStatus" class="w-full px-3 py-2.5 rounded-2xl bg-pastel-cream border border-pastel-pink focus:outline-none focus:ring-2 focus:ring-pastel-pinkDark text-sm font-medium">
+                            <option value="done">✅ Đã đạt được</option>
+                            <option value="doing">🌱 Đang thực hiện</option>
+                            <option value="pending">💭 Chưa đạt / Dự định</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-pastel-text mb-1">Ghi chú / Thành tựu cụ thể</label>
+                    <textarea id="goalNote" rows="3" placeholder="Viết thêm chi tiết những gì bạn đã làm được hoặc kế hoạch..." class="w-full px-4 py-2.5 rounded-2xl bg-pastel-cream border border-pastel-pink focus:outline-none focus:ring-2 focus:ring-pastel-pinkDark text-sm resize-none"></textarea>
+                </div>
+
+                <div class="flex items-center gap-2 pt-2">
+                    <button type="button" onclick="closeGoalModal()" class="flex-1 py-2.5 rounded-2xl bg-pastel-cream text-pastel-subtext font-bold text-sm hover:bg-pastel-pink/30 transition">
+                        Hủy
+                    </button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-pastel-pinkDark to-pastel-peachDark text-white font-bold text-sm shadow-cute hover:opacity-95 transition">
+                        Lưu lại 💖
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Thêm Năm Mới -->
+    <div id="yearModal" class="fixed inset-0 bg-pastel-text/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl border-2 border-pastel-lavender">
+            <h3 class="text-lg font-bold text-pastel-text mb-3 flex items-center gap-2">
+                <span>📅</span> Tạo sổ mục tiêu năm mới
+            </h3>
+            <form onsubmit="addNewYear(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-pastel-subtext mb-1">Năm</label>
+                    <input type="number" id="newYearInput" required min="2020" max="2099" placeholder="VD: 2028" class="w-full px-4 py-2 rounded-2xl bg-pastel-cream border border-pastel-lavender focus:outline-none focus:ring-2 focus:ring-pastel-lavenderDark text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-pastel-subtext mb-1">Chủ đề của năm</label>
+                    <input type="text" id="newYearTheme" placeholder="VD: Bứt phá & Tự do tài chính ✨" class="w-full px-4 py-2 rounded-2xl bg-pastel-cream border border-pastel-lavender focus:outline-none focus:ring-2 focus:ring-pastel-lavenderDark text-sm">
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeYearModal()" class="flex-1 py-2 rounded-2xl bg-pastel-cream text-pastel-subtext font-bold text-sm">Hủy</button>
+                    <button type="submit" class="flex-1 py-2 rounded-2xl bg-pastel-lavenderDark text-white font-bold text-sm shadow-sm">Tạo năm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Sửa Ghi chú Năm -->
+    <div id="reflectionModal" class="fixed inset-0 bg-pastel-text/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl border-2 border-pastel-pink">
+            <h3 class="text-lg font-bold text-pastel-text mb-3">💌 Ghi chú & Chủ đề năm <span id="refModalYear"></span></h3>
+            <form onsubmit="saveReflection(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-pastel-subtext mb-1">Chủ đề năm</label>
+                    <input type="text" id="editThemeInput" class="w-full px-4 py-2 rounded-2xl bg-pastel-cream border border-pastel-pink focus:outline-none focus:ring-2 focus:ring-pastel-pinkDark text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-pastel-subtext mb-1">Lời nhắn / Tổng kết cảm xúc</label>
+                    <textarea id="editReflectionInput" rows="3" class="w-full px-4 py-2 rounded-2xl bg-pastel-cream border border-pastel-pink focus:outline-none focus:ring-2 focus:ring-pastel-pinkDark text-sm resize-none"></textarea>
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeReflectionModal()" class="flex-1 py-2 rounded-2xl bg-pastel-cream text-pastel-subtext font-bold text-sm">Hủy</button>
+                    <button type="submit" class="flex-1 py-2 rounded-2xl bg-pastel-pinkDark text-white font-bold text-sm">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Thông Báo Nhẹ Nhàng (Không dùng alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-pastel-text text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-bold flex items-center gap-2 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <span>✨</span> <span id="toastMsg">Đã lưu!</span>
+    </div>
+
+    <script>
+        // --- DỮ LIỆU MẶC ĐỊNH CỦA BẢO TRÂM ---
+        const DEFAULT_DATA = {
+            "2026": {
+                theme: "Xây móng – Làm chủ – Tự động hóa",
+                reflection: "Hoàn thành các mục tiêu chính, ổn định freelance và phụ giúp gia đình.",
+                goals: [
+                    { id: "26-1", title: "Nâng cao kỹ năng content", category: "💼 Sự nghiệp", status: "done", note: "500+ bài SEO, vững Semantic SEO, E-E-A-T, GEO/AEO." },
+                    { id: "26-2", title: "Học offpage, technical SEO, brand", category: "🛠️ Kỹ năng", status: "done", note: "Ahrefs, Screaming Frog, GSC, GTM, Silo, WordPress." },
+                    { id: "26-3", title: "Biết vibe coding, tối ưu việc hàng ngày", category: "🛠️ Kỹ năng", status: "done", note: "Tự build tool HTML/JS, nghiên cứu n8n & Gemini API." },
+                    { id: "26-4", title: "Triển khai >= 1 project SEO", category: "💼 Sự nghiệp", status: "done", note: "Vượt chỉ tiêu với loạt dự án đa ngành." },
+                    { id: "26-5", title: "Mua được MacBook", category: "💰 Tài chính", status: "done", note: "Đón MacBook Pro (09/2026)." },
+                    { id: "26-6", title: "Setup 2 góc làm việc", category: "🏡 Cuộc sống", status: "done", note: "2 không gian tại Bình Dương, màn hình rời." },
+                    { id: "26-7", title: "Yêu bản thân, cười nhiều", category: "🏡 Cuộc sống", status: "done", note: "Chọn hợp tác phù hợp, nuông chiều sở thích." },
+                    { id: "26-8", title: "Dành thời gian & tiền cho gia đình", category: "💖 Gia đình", status: "done", note: "Phụ giúp tài chính, kèm em học tiếng Anh." },
+                    { id: "26-9", title: "Đi du lịch", category: "✈️ Du lịch", status: "done", note: "Hà Nội – Ninh Bình, Nha Trang, Phú Yên." },
+                    { id: "26-10", title: "Học cơ bản môn mới (Tử Vi)", category: "🔮 Sở thích", status: "done", note: "Tử Vi, Bát Tự, Kinh Dịch." }
+                ]
+            },
+            "2027": {
+                theme: "Bứt phá Senior – Quốc tế hóa",
+                reflection: "Nâng chuyên môn, tự động hóa quy trình và thử dự án cá nhân.",
+                goals: [
+                    { id: "27-1", title: "Lên Content SEO Senior / Lead", category: "💼 Sự nghiệp", status: "doing", note: "Chuẩn hóa portfolio & case study 2026." },
+                    { id: "27-2", title: "Mở rộng SEO quốc tế", category: "💼 Sự nghiệp", status: "pending", note: "Luyện tiếng Anh & nhận dự án global." },
+                    { id: "27-3", title: "Web ngách thuê xe máy TP.HCM", category: "💰 Tài chính", status: "pending", note: "Test SEO + AI automation thực chiến." },
+                    { id: "27-4", title: "Bán nhỏ đồ gốm Nhật 2hand", category: "🔮 Sở thích", status: "pending", note: "Khởi động vui vẻ, thêm thu nhập." },
+                    { id: "27-5", title: "BHXH tự nguyện & thuế bài bản", category: "💰 Tài chính", status: "doing", note: "Chuẩn bị đường dài cho freelancer." },
+                    { id: "27-6", title: "Tự động đăng bài n8n & WP API", category: "🛠️ Kỹ năng", status: "doing", note: "Giảm thao tác tay lặp lại." }
+                ]
+            }
+        };
+
+        const STORAGE_KEY = 'bao_tram_goal_tracker_v1';
+        const PINNED_YEAR_KEY = 'bao_tram_pinned_year_v1';
+        const QUOTE_KEY = 'bao_tram_daily_quote_v1';
+        const CATEGORIES_KEY = 'bao_tram_categories_v1';
+
+        const DEFAULT_CATEGORIES = [
+            "💼 Sự nghiệp",
+            "🛠️ Kỹ năng",
+            "🛠️ Kỹ năng & AI",
+            "💰 Tài chính",
+            "🏡 Cuộc sống",
+            "💖 Gia đình",
+            "✈️ Du lịch",
+            "✈️ Du lịch & Chill",
+            "🔮 Sở thích",
+            "🧘 Sức khỏe",
+            "📚 Học tập",
+            "🎨 Sáng tạo",
+            "🤝 Mối quan hệ",
+            "💻 Thiết bị & Setup"
+        ];
+
+        const DAILY_QUOTES = [
+            "Làm đều tay mỗi ngày, kết quả tự khắc đến.",
+            "Kỷ luật là nền tảng của sự tự do.",
+            "Tập trung vào việc quan trọng nhất trước.",
+            "Không cần hoàn hảo ngay, chỉ cần tiến lên.",
+            "Tối ưu quy trình để dành thời gian cho bản thân.",
+            "Ít mà chất, làm tới đâu chắc tới đó.",
+            "Đầu tư cho kỹ năng luôn là khoản lời nhất.",
+            "Giữ nhịp ổn định, đi đường dài."
+        ];
+
+        let appData = {};
+        let currentYear = "2026";
+        let pinnedYear = null;
+        let currentFilter = "all";
+        let currentCategoryFilter = "all";
+
+        // --- KHỞI TẠO ỨNG DỤNG ---
+        function init() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                appData = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_DATA));
+                pinnedYear = localStorage.getItem(PINNED_YEAR_KEY);
+                const savedCats = localStorage.getItem(CATEGORIES_KEY);
+                categories = savedCats ? JSON.parse(savedCats) : [...DEFAULT_CATEGORIES];
+            } catch (e) {
+                appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+                categories = [...DEFAULT_CATEGORIES];
+            }
+
+            // Đồng bộ thêm các danh mục đang có trong dữ liệu (nếu thiếu)
+            Object.values(appData).forEach(y => {
+                (y.goals || []).forEach(g => {
+                    if (g.category && !categories.includes(g.category)) {
+                        categories.push(g.category);
+                    }
+                });
+            });
+
+            const years = Object.keys(appData).sort();
+            if (pinnedYear && appData[pinnedYear]) {
+                currentYear = pinnedYear;
+            } else if (!appData[currentYear] && years.length > 0) {
+                currentYear = years[years.length - 1];
+            }
+
+            loadDailyQuote();
+            renderYearTabs();
+            renderOverviewDashboard();
+            renderDashboard();
+            lucide.createIcons();
+        }
+
+        function loadDailyQuote() {
+            const today = new Date().toISOString().slice(0, 10);
+            try {
+                const saved = JSON.parse(localStorage.getItem(QUOTE_KEY) || 'null');
+                if (saved && saved.date === today && DAILY_QUOTES[saved.idx]) {
+                    document.getElementById('dailyQuoteText').textContent = `"${DAILY_QUOTES[saved.idx]}"`;
+                    return;
+                }
+            } catch (e) {}
+            const idx = new Date().getDate() % DAILY_QUOTES.length;
+            document.getElementById('dailyQuoteText').textContent = `"${DAILY_QUOTES[idx]}"`;
+            localStorage.setItem(QUOTE_KEY, JSON.stringify({ date: today, idx }));
+        }
+
+        function shuffleQuote() {
+            const today = new Date().toISOString().slice(0, 10);
+            const idx = Math.floor(Math.random() * DAILY_QUOTES.length);
+            document.getElementById('dailyQuoteText').textContent = `"${DAILY_QUOTES[idx]}"`;
+            localStorage.setItem(QUOTE_KEY, JSON.stringify({ date: today, idx }));
+        }
+
+        function togglePinYear() {
+            if (pinnedYear === currentYear) {
+                pinnedYear = null;
+                localStorage.removeItem(PINNED_YEAR_KEY);
+                showToast(`Đã bỏ cố định năm ${currentYear}`);
+            } else {
+                pinnedYear = currentYear;
+                localStorage.setItem(PINNED_YEAR_KEY, currentYear);
+                showToast(`Đã cố định năm ${currentYear} 📌 Lần sau mở sẽ vào thẳng năm này!`);
+            }
+            renderYearTabs();
+            renderDashboard();
+        }
+
+        function renderOverviewDashboard() {
+            const container = document.getElementById('overviewDashboard');
+            const years = Object.keys(appData).sort();
+            let totalAll = 0;
+            let doneAll = 0;
+            let doingAll = 0;
+
+            years.forEach(y => {
+                const gs = appData[y].goals || [];
+                totalAll += gs.length;
+                doneAll += gs.filter(g => g.status === 'done').length;
+                doingAll += gs.filter(g => g.status === 'doing').length;
+            });
+            const overallPct = totalAll > 0 ? Math.round((doneAll / totalAll) * 100) : 0;
+
+            container.innerHTML = `
+                <div class="bg-white rounded-2xl p-3 border border-pastel-pink/60 shadow-card bounce-hover">
+                    <div class="text-[11px] font-bold text-pastel-subtext">📊 Tổng mục tiêu</div>
+                    <div class="text-xl font-extrabold text-pastel-text mt-0.5">${totalAll}</div>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-pastel-mint shadow-card bounce-hover">
+                    <div class="text-[11px] font-bold text-emerald-700">✅ Đã hoàn thành</div>
+                    <div class="text-xl font-extrabold text-emerald-600 mt-0.5">${doneAll} <span class="text-xs font-bold">(${overallPct}%)</span></div>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-pastel-peach shadow-card bounce-hover">
+                    <div class="text-[11px] font-bold text-amber-700">🌱 Đang triển khai</div>
+                    <div class="text-xl font-extrabold text-amber-600 mt-0.5">${doingAll}</div>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-pastel-lavender shadow-card bounce-hover">
+                    <div class="text-[11px] font-bold text-purple-700">📌 Năm cố định</div>
+                    <div class="text-xl font-extrabold text-purple-600 mt-0.5">${pinnedYear ? pinnedYear : 'Chưa ghim'}</div>
+                </div>
+            `;
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            } catch (e) {
+                showToast("Không thể lưu vào trình duyệt!");
+            }
+        }
+
+        // --- HIỂN THỊ TABS NĂM ---
+        function renderYearTabs() {
+            const container = document.getElementById('yearTabs');
+            container.innerHTML = '';
+            const years = Object.keys(appData).sort();
+
+            years.forEach(year => {
+                const isActive = year === currentYear;
+                const isPinned = year === pinnedYear;
+                const btn = document.createElement('button');
+                btn.textContent = `${isPinned ? '📌 ' : ''}Năm ${year}`;
+                btn.className = isActive
+                    ? 'px-3.5 py-1.5 rounded-xl bg-white text-pastel-pinkDark font-extrabold text-sm shadow-sm transition whitespace-nowrap'
+                    : 'px-3.5 py-1.5 rounded-xl text-pastel-subtext hover:text-pastel-text font-bold text-sm transition whitespace-nowrap';
+                btn.onclick = () => {
+                    currentYear = year;
+                    currentFilter = 'all';
+                    currentCategoryFilter = 'all';
+                    updateFilterButtons();
+                    renderYearTabs();
+                    renderDashboard();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        // --- HIỂN THỊ DASHBOARD & DANH SÁCH MỤC TIÊU ---
+        function renderDashboard() {
+            const yearData = appData[currentYear];
+            if (!yearData) return;
+
+            // Header thông tin năm
+            document.getElementById('themeYearLabel').textContent = currentYear;
+            document.getElementById('yearThemeText').textContent = yearData.theme || "Hành trình mới ✨";
+
+            // Nút cố định năm
+            const pinBtn = document.getElementById('pinYearBtn');
+            const pinLabel = document.getElementById('pinYearLabel');
+            if (pinnedYear === currentYear) {
+                pinBtn.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold border bg-pastel-pink text-pastel-pinkDark border-pastel-pinkDark/40 transition shrink-0 flex items-center gap-1';
+                pinLabel.textContent = 'Đã cố định';
+            } else {
+                pinBtn.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold border bg-pastel-cream text-pastel-subtext border-pastel-pink/60 hover:bg-pastel-pink/40 transition shrink-0 flex items-center gap-1';
+                pinLabel.textContent = 'Ghim';
+            }
+
+            // Cập nhật dashboard tổng
+            renderOverviewDashboard();
+
+            // Cập nhật vườn cây mục tiêu của năm hiện tại
+            renderGarden(yearData.goals || []);
+
+            // Thống kê
+            const goals = yearData.goals || [];
+            const doneCount = goals.filter(g => g.status === 'done').length;
+            const doingCount = goals.filter(g => g.status === 'doing').length;
+            const pendingCount = goals.filter(g => g.status === 'pending').length;
+            const total = goals.length;
+            const percent = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+            document.getElementById('countDone').textContent = doneCount;
+            document.getElementById('countDoing').textContent = doingCount;
+            document.getElementById('countPending').textContent = pendingCount;
+            document.getElementById('completionPercent').textContent = `${percent}%`;
+            document.getElementById('progressBar').style.width = `${percent}%`;
+
+            // Lọc danh sách theo trạng thái & danh mục
+            const filtered = goals.filter(g => {
+                const matchStatus = currentFilter === 'all' || g.status === currentFilter;
+                const matchCat = currentCategoryFilter === 'all' || g.category === currentCategoryFilter;
+                return matchStatus && matchCat;
+            });
+
+            const listEl = document.getElementById('goalsList');
+            const emptyEl = document.getElementById('emptyState');
+            listEl.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyEl.classList.remove('hidden');
+            } else {
+                emptyEl.classList.add('hidden');
+
+                // Gom nhóm mục tiêu theo danh mục (category)
+                const groups = {};
+                filtered.forEach(goal => {
+                    const cat = goal.category || '✨ Khác';
+                    if (!groups[cat]) groups[cat] = [];
+                    groups[cat].push(goal);
+                });
+
+                Object.entries(groups).forEach(([catName, catGoals]) => {
+                    const catDone = catGoals.filter(g => g.status === 'done').length;
+
+                    const section = document.createElement('section');
+                    section.className = 'bg-white/75 backdrop-blur-sm rounded-3xl p-4 sm:p-5 border-2 border-pastel-pink/60 shadow-card transition-all cursor-grab active:cursor-grabbing';
+                    section.dataset.category = catName;
+                    section.draggable = true;
+
+                    // Kéo thả cả khung danh mục bên ngoài
+                    section.addEventListener('dragstart', (e) => {
+                        if (e.target !== section) return;
+                        draggedCategory = catName;
+                        draggedGoalId = null;
+                        section.classList.add('dragging-card');
+                        e.dataTransfer.effectAllowed = 'move';
+                    });
+                    section.addEventListener('dragend', () => {
+                        section.classList.remove('dragging-card');
+                        document.querySelectorAll('.drop-zone-active').forEach(el => el.classList.remove('drop-zone-active'));
+                        draggedCategory = null;
+                    });
+
+                    // Nhận cả thả thẻ mục tiêu lẫn thả khung danh mục khác
+                    section.addEventListener('dragover', (e) => {
+                        e.preventDefault();
+                        section.classList.add('drop-zone-active');
+                    });
+                    section.addEventListener('dragleave', (e) => {
+                        if (!section.contains(e.relatedTarget)) {
+                            section.classList.remove('drop-zone-active');
+                        }
+                    });
+                    section.addEventListener('drop', (e) => {
+                        e.preventDefault();
+                        section.classList.remove('drop-zone-active');
+                        if (draggedCategory && draggedCategory !== catName) {
+                            handleDropCategoryOnCategory(draggedCategory, catName);
+                        } else if (draggedGoalId) {
+                            handleDropOnCategory(catName);
+                        }
+                    });
+
+                    const header = document.createElement('div');
+                    header.className = 'flex items-center justify-between gap-2 mb-3';
+                    header.innerHTML = `
+                        <h3 class="text-sm sm:text-base font-extrabold text-pastel-text flex items-center gap-2">
+                            <span class="text-pastel-pinkDark/70" title="Kéo để sắp xếp ưu tiên danh mục"><i data-lucide="grip-vertical" class="w-4 h-4"></i></span>
+                            <span>${escapeHtml(catName)}</span>
+                        </h3>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-pastel-cream text-pastel-subtext border border-pastel-pink/60">
+                            ${catDone}/${catGoals.length} đạt
+                        </span>
+                    `;
+
+                    const list = document.createElement('div');
+                    list.className = 'flex flex-col gap-2.5';
+                    catGoals.forEach(goal => {
+                        list.appendChild(createGoalCard(goal));
+                    });
+
+                    section.appendChild(header);
+                    section.appendChild(list);
+                    listEl.appendChild(section);
+                });
+            }
+
+            lucide.createIcons();
+        }
+
+        // --- RENDER VƯỜN CÂY MỤC TIÊU ---
+        function renderGarden(goals) {
+            const bed = document.getElementById('gardenBed');
+            const yearLabel = document.getElementById('gardenYearLabel');
+            const moodBadge = document.getElementById('gardenMoodBadge');
+            if (!bed) return;
+
+            yearLabel.textContent = currentYear;
+            const total = goals.length;
+            const doneCount = goals.filter(g => g.status === 'done').length;
+            const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+            if (total === 0) {
+                moodBadge.textContent = 'Đất trống 🌤️';
+                bed.innerHTML = `<p class="text-xs font-semibold text-emerald-700/70 py-4">Thêm mục tiêu để gieo những hạt giống đầu tiên nha!</p>`;
+                return;
+            }
+
+            if (pct === 100) moodBadge.textContent = 'Vườn hoa rực rỡ 🌈';
+            else if (pct >= 60) moodBadge.textContent = 'Đang nở rộ 🌸';
+            else if (pct >= 30) moodBadge.textContent = 'Đang vươn xanh 🌿';
+            else moodBadge.textContent = 'Mới gieo mầm 🌱';
+
+            const flowers = ['🌸', '🌷', '🌻', '🌼', '🌺', '🪻', '🌳', '🌹', '💐', '🪴'];
+            bed.innerHTML = '';
+
+            goals.forEach((goal, idx) => {
+                const isDone = goal.status === 'done';
+                const isDoing = goal.status === 'doing';
+                const emoji = isDone
+                    ? flowers[idx % flowers.length]
+                    : (isDoing ? '🌱' : '🌰');
+                const statusLabel = isDone ? 'Đã nở hoa ✨' : (isDoing ? 'Đang nảy mầm' : 'Hạt giống');
+                const badgeColor = isDone
+                    ? 'bg-emerald-100 text-emerald-700'
+                    : (isDoing ? 'bg-amber-100 text-amber-700' : 'bg-purple-100 text-purple-700');
+
+                const plant = document.createElement('button');
+                plant.type = 'button';
+                plant.onclick = () => cycleStatus(goal.id);
+                plant.className = 'plant-item relative group flex flex-col items-center focus:outline-none cursor-pointer';
+                plant.innerHTML = `
+                    <div class="plant-tooltip absolute bottom-full left-1/2 mb-1.5 z-30 w-44 bg-white rounded-2xl p-2 shadow-cute border border-pastel-pink text-left">
+                        <div class="text-[11px] font-bold text-pastel-text leading-snug line-clamp-2">${escapeHtml(goal.title)}</div>
+                        <span class="inline-block mt-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full ${badgeColor}">${statusLabel}</span>
+                    </div>
+                    <span class="plant-sway text-3xl sm:text-4xl select-none" style="animation-delay: ${(idx * 0.25).toFixed(2)}s">${emoji}</span>
+                `;
+                bed.appendChild(plant);
+            });
+        }
+
+        // --- TẠO THẺ MỤC TIÊU (HỖ TRỢ KÉO THẢ SẮP XẾP ƯU TIÊN) ---
+        function createGoalCard(goal) {
+            const statusConfig = {
+                done: {
+                    label: '✅ Đạt',
+                    badge: 'bg-pastel-mint/60 text-emerald-800 border-pastel-mintDark/40',
+                    border: 'border-pastel-mint'
+                },
+                doing: {
+                    label: '🌱 Làm',
+                    badge: 'bg-pastel-peach/60 text-amber-800 border-pastel-peachDark/40',
+                    border: 'border-pastel-peach'
+                },
+                pending: {
+                    label: '💭 Chưa',
+                    badge: 'bg-pastel-lavender/60 text-purple-800 border-pastel-lavenderDark/40',
+                    border: 'border-pastel-lavender'
+                }
+            };
+            const cfg = statusConfig[goal.status] || statusConfig.pending;
+
+            const div = document.createElement('div');
+            div.className = `bg-white rounded-2xl px-4 py-3 shadow-card border-2 ${cfg.border} bounce-hover flex items-start justify-between gap-2.5 cursor-grab active:cursor-grabbing select-none`;
+            div.draggable = true;
+            div.dataset.id = goal.id;
+            div.addEventListener('dragstart', (e) => {
+                e.stopPropagation();
+                draggedGoalId = goal.id;
+                draggedCategory = null;
+                div.classList.add('dragging-card');
+                e.dataTransfer.effectAllowed = 'move';
+            });
+            div.addEventListener('dragend', () => {
+                div.classList.remove('dragging-card');
+                document.querySelectorAll('.drop-zone-active').forEach(el => el.classList.remove('drop-zone-active'));
+                draggedGoalId = null;
+            });
+            div.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+            });
+            div.addEventListener('drop', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                handleDropOnGoal(goal.id, goal.category);
+            });
+
+            div.innerHTML = `
+                <div class="text-pastel-pinkDark/70 mt-1 shrink-0" title="Kéo để sắp xếp ưu tiên">
+                    <i data-lucide="grip-vertical" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2 mb-1">
+                        <button onclick="cycleStatus('${goal.id}')" title="Bấm để đổi trạng thái" class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${cfg.badge} transition hover:scale-105 cursor-pointer">
+                            ${cfg.label}
+                        </button>
+                    </div>
+                    <h3 class="text-sm font-bold text-pastel-text leading-snug ${goal.status === 'done' ? 'text-emerald-950' : ''}">
+                        ${escapeHtml(goal.title)}
+                    </h3>
+                    ${goal.note ? `<p class="text-xs text-pastel-subtext mt-0.5 truncate" title="${escapeHtml(goal.note)}">${escapeHtml(goal.note)}</p>` : ''}
+                </div>
+                <div class="flex items-center gap-0.5 shrink-0">
+                    <button onclick="editGoal('${goal.id}')" class="p-1.5 rounded-lg text-pastel-subtext hover:text-pastel-pinkDark hover:bg-pastel-cream transition" title="Sửa">
+                        <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button onclick="deleteGoal('${goal.id}')" class="p-1.5 rounded-lg text-pastel-subtext hover:text-rose-500 hover:bg-rose-50 transition" title="Xóa">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            `;
+            return div;
+        }
+
+        // --- XỬ LÝ KÉO THẢ SẮP XẾP ƯU TIÊN ---
+        let draggedGoalId = null;
+        let draggedCategory = null;
+
+        function handleDropCategoryOnCategory(sourceCat, targetCat) {
+            if (!sourceCat || !targetCat || sourceCat === targetCat) return;
+            const goals = appData[currentYear].goals;
+
+            // Gom nhóm theo thứ tự xuất hiện hiện tại
+            const order = [];
+            const map = {};
+            goals.forEach(g => {
+                const c = g.category || '✨ Khác';
+                if (!map[c]) {
+                    map[c] = [];
+                    order.push(c);
+                }
+                map[c].push(g);
+            });
+
+            const fromIdx = order.indexOf(sourceCat);
+            const toIdx = order.indexOf(targetCat);
+            if (fromIdx === -1 || toIdx === -1) return;
+
+            const [movedCat] = order.splice(fromIdx, 1);
+            order.splice(toIdx, 0, movedCat);
+
+            appData[currentYear].goals = order.flatMap(c => map[c]);
+            saveData();
+            renderDashboard();
+            showToast(`Đã ưu tiên nhóm ${sourceCat} ✨`);
+        }
+
+        function handleDropOnGoal(targetGoalId, targetCategory) {
+            if (!draggedGoalId || draggedGoalId === targetGoalId) return;
+            const goals = appData[currentYear].goals;
+            const fromIdx = goals.findIndex(g => g.id === draggedGoalId);
+            const toIdx = goals.findIndex(g => g.id === targetGoalId);
+            if (fromIdx === -1 || toIdx === -1) return;
+
+            const [moved] = goals.splice(fromIdx, 1);
+            if (targetCategory) moved.category = targetCategory;
+            goals.splice(toIdx, 0, moved);
+
+            saveData();
+            renderDashboard();
+            showToast("Đã cập nhật thứ tự ưu tiên ✨");
+        }
+
+        function handleDropOnCategory(targetCategory) {
+            if (!draggedGoalId) return;
+            const goals = appData[currentYear].goals;
+            const fromIdx = goals.findIndex(g => g.id === draggedGoalId);
+            if (fromIdx === -1) return;
+
+            const [moved] = goals.splice(fromIdx, 1);
+            moved.category = targetCategory;
+            goals.push(moved);
+
+            saveData();
+            renderDashboard();
+            showToast(`Đã chuyển sang ${targetCategory} ✨`);
+        }
+
+        // --- XỬ LÝ TRẠNG THÁI & BỘ LỌC ---
+        function setFilter(filter) {
+            currentFilter = filter;
+            updateFilterButtons();
+            renderDashboard();
+        }
+
+        function updateFilterButtons() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === currentFilter) {
+                    btn.className = 'filter-btn px-4 py-2 rounded-2xl text-sm font-bold bg-pastel-text text-white shadow-sm whitespace-nowrap transition';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-2xl text-sm font-bold bg-white text-pastel-subtext border border-pastel-pink/50 hover:bg-pastel-cream whitespace-nowrap transition';
+                }
+            });
+        }
+
+        function cycleStatus(id) {
+            const goals = appData[currentYear].goals;
+            const goal = goals.find(g => g.id === id);
+            if (!goal) return;
+
+            const order = ['pending', 'doing', 'done'];
+            const nextIdx = (order.indexOf(goal.status) + 1) % order.length;
+            goal.status = order[nextIdx];
+
+            saveData();
+            renderDashboard();
+
+            if (goal.status === 'done') {
+                showToast("Tuyệt vời! Lại hoàn thành thêm 1 mục tiêu 🎉");
+            }
+        }
+
+        // --- MODAL THÊM / SỬA MỤC TIÊU ---
+        function renderCategoryOptions(selectedCategory = '💼 Sự nghiệp') {
+            const select = document.getElementById('goalCategory');
+            if (!select) return;
+            if (selectedCategory && !categories.includes(selectedCategory)) {
+                categories.push(selectedCategory);
+            }
+            select.innerHTML = categories.map(cat =>
+                `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`
+            ).join('') + `<option value="__custom__">➕ Tự thêm danh mục...</option>`;
+            select.value = selectedCategory || categories[0];
+        }
+
+        function handleCategoryChange(selectEl) {
+            const customInput = document.getElementById('customCategoryInput');
+            if (selectEl.value === '__custom__') {
+                customInput.classList.remove('hidden');
+                customInput.focus();
+            } else {
+                customInput.classList.add('hidden');
+                customInput.value = '';
+            }
+        }
+
+        function openGoalModal(goal = null) {
+            const modal = document.getElementById('goalModal');
+            document.getElementById('modalTitle').innerHTML = goal ? '<span>✏️</span> Sửa mục tiêu' : '<span>✨</span> Thêm mục tiêu mới';
+            document.getElementById('goalId').value = goal ? goal.id : '';
+            document.getElementById('goalTitle').value = goal ? goal.title : '';
+            renderCategoryOptions(goal ? goal.category : '💼 Sự nghiệp');
+            const customInput = document.getElementById('customCategoryInput');
+            customInput.classList.add('hidden');
+            customInput.value = '';
+            document.getElementById('goalStatus').value = goal ? goal.status : 'pending';
+            document.getElementById('goalNote').value = goal ? (goal.note || '') : '';
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGoalModal() {
+            const modal = document.getElementById('goalModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveGoal(e) {
+            e.preventDefault();
+            const id = document.getElementById('goalId').value;
+            const title = document.getElementById('goalTitle').value.trim();
+            let category = document.getElementById('goalCategory').value;
+            const customCat = document.getElementById('customCategoryInput').value.trim();
+            const status = document.getElementById('goalStatus').value;
+            const note = document.getElementById('goalNote').value.trim();
+
+            if (!title) return;
+
+            if (category === '__custom__') {
+                category = customCat || '✨ Khác';
+                if (!categories.includes(category)) {
+                    categories.push(category);
+                    localStorage.setItem(CATEGORIES_KEY, JSON.stringify(categories));
+                }
+            }
+
+            const goals = appData[currentYear].goals;
+            if (id) {
+                const idx = goals.findIndex(g => g.id === id);
+                if (idx !== -1) {
+                    goals[idx] = { ...goals[idx], title, category, status, note };
+                    showToast("Đã cập nhật mục tiêu ✨");
+                }
+            } else {
+                goals.push({
+                    id: `${currentYear}-${Date.now()}`,
+                    title,
+                    category,
+                    status,
+                    note
+                });
+                showToast("Đã thêm mục tiêu mới 💖");
+            }
+
+            saveData();
+            closeGoalModal();
+            renderDashboard();
+        }
+
+        function editGoal(id) {
+            const goal = appData[currentYear].goals.find(g => g.id === id);
+            if (goal) openGoalModal(goal);
+        }
+
+        function deleteGoal(id) {
+            appData[currentYear].goals = appData[currentYear].goals.filter(g => g.id !== id);
+            saveData();
+            renderDashboard();
+            showToast("Đã xóa mục tiêu");
+        }
+
+        // --- MODAL THÊM NĂM ---
+        function openAddYearModal() {
+            const years = Object.keys(appData).map(Number);
+            const nextYear = years.length > 0 ? Math.max(...years) + 1 : new Date().getFullYear();
+            document.getElementById('newYearInput').value = nextYear;
+            document.getElementById('newYearTheme').value = '';
+            const modal = document.getElementById('yearModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeYearModal() {
+            const modal = document.getElementById('yearModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function addNewYear(e) {
+            e.preventDefault();
+            const year = document.getElementById('newYearInput').value.trim();
+            const theme = document.getElementById('newYearTheme').value.trim() || "Mục tiêu trọng tâm";
+
+            if (!year) return;
+            if (!appData[year]) {
+                appData[year] = {
+                    theme,
+                    reflection: "Bấm để thêm ghi chú cho năm này.",
+                    goals: []
+                };
+                saveData();
+            }
+            currentYear = year;
+            closeYearModal();
+            renderYearTabs();
+            renderDashboard();
+            showToast(`Đã mở sổ mục tiêu năm ${year} 📅`);
+        }
+
+        // --- MODAL SỬA CHỦ ĐỀ & GHI CHÚ NĂM ---
+        function editReflection() {
+            const yearData = appData[currentYear];
+            document.getElementById('refModalYear').textContent = currentYear;
+            document.getElementById('editThemeInput').value = yearData.theme || '';
+            document.getElementById('editReflectionInput').value = yearData.reflection || '';
+            const modal = document.getElementById('reflectionModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeReflectionModal() {
+            const modal = document.getElementById('reflectionModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveReflection(e) {
+            e.preventDefault();
+            appData[currentYear].theme = document.getElementById('editThemeInput').value.trim();
+            appData[currentYear].reflection = document.getElementById('editReflectionInput').value.trim();
+            saveData();
+            closeReflectionModal();
+            renderDashboard();
+            showToast("Đã lưu ghi chú năm 💌");
+        }
+
+        // --- TIỆN ÍCH ---
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                        showToast("File JSON không đúng định dạng!");
+                        return;
+                    }
+                    const years = Object.keys(parsed).sort();
+                    if (years.length === 0) {
+                        showToast("File JSON đang trống!");
+                        return;
+                    }
+                    appData = parsed;
+                    if (!appData[currentYear]) {
+                        currentYear = (pinnedYear && appData[pinnedYear]) ? pinnedYear : years[years.length - 1];
+                    }
+                    saveData();
+                    renderYearTabs();
+                    renderDashboard();
+                    showToast("Đã khôi phục dữ liệu từ file JSON thành công! 🎉");
+                } catch (err) {
+                    showToast("Lỗi đọc file JSON! Vui lòng kiểm tra lại.");
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function exportData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
+            const a = document.createElement('a');
+            a.setAttribute("href", dataStr);
+            a.setAttribute("download", `muc-tieu-bao-tram-${new Date().toISOString().slice(0,10)}.json`);
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            showToast("Đã tải file sao lưu JSON 📥");
+        }
+
+        function resetToDefault() {
+            appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            currentYear = "2026";
+            currentFilter = "all";
+            currentCategoryFilter = "all";
+            saveData();
+            renderYearTabs();
+            updateFilterButtons();
+            renderDashboard();
+            showToast("Đã khôi phục dữ liệu mẫu 2026 & 2027 🌸");
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+            })[m]);
+        }
+
+        // Chạy khi load trang
+        window.onload = init;
+    </script>
+</body>
+</html>
